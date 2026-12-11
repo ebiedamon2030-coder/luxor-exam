@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Exam — Faculty of Tourism and Hotels | Luxor University</title>
+<meta name="description" content="Graded multiple-choice online exam — 60 questions, progressive difficulty from medium to very hard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2b6b;
+  --navy-2:#123a86;
+  --navy-3:#071e4e;
+  --gold:#c8a24a;
+  --gold-2:#e2c67e;
+  --ink:#16233c;
+  --muted:#64748b;
+  --line:#dfe6f2;
+  --bg:#eef3fb;
+  --ok:#0f8a5f;
+  --ok-bg:#e7f7f0;
+  --bad:#c0392b;
+  --bad-bg:#fdecea;
+  --warn:#b7791f;
+  --radius:18px;
+  --shadow:0 18px 45px rgba(11,43,107,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter','Segoe UI',Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #dfe8f9 0%, rgba(223,232,249,0) 60%),
+    radial-gradient(900px 500px at -10% 110%, #e6eefb 0%, rgba(230,238,251,0) 55%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  direction:ltr;
+  text-align:left;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+
+/* ============ HEADER / BRAND ============ */
+.brand{
+  background:linear-gradient(135deg,var(--navy-3) 0%,var(--navy) 55%,var(--navy-2) 100%);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px 20px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+  border-bottom:4px solid var(--gold);
+}
+.brand::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 200px at 90% 0%,rgba(200,162,74,.22),transparent 70%);
+  pointer-events:none;
+}
+.brand img{height:74px;background:#fff;border-radius:12px;padding:6px 10px;flex:0 0 auto}
+.brand .bt{flex:1 1 260px;min-width:200px}
+.brand h1{margin:0;font-size:19px;line-height:1.5;color:#fff;font-weight:800;letter-spacing:.2px}
+.brand p{margin:4px 0 0;font-size:13px;color:#cddaf5}
+.brand .chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap
+}
+
+/* ============ CARDS ============ */
+.card{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1px solid var(--line);padding:26px;margin-top:18px;
+}
+.card h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.card .sub{margin:0 0 20px;color:var(--muted);font-size:13.5px;line-height:1.9}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13.5px;font-weight:700;color:var(--navy)}
+.field label span{color:var(--bad)}
+.field input,.field select{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:14.5px;background:#fbfcff;color:var(--ink);
+  transition:.18s border-color,.18s box-shadow;outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--navy-2);box-shadow:0 0 0 4px rgba(18,58,134,.1);background:#fff}
+.field input[readonly]{background:#f1f5fb;color:#3a4a66}
+.field .hint{font-size:11.5px;color:var(--muted)}
+.err{color:var(--bad);font-size:12px;font-weight:700;min-height:16px}
+
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;
+  padding:13px 26px;border-radius:12px;transition:.18s transform,.18s box-shadow,.18s background;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#fff;box-shadow:0 10px 22px rgba(11,43,107,.28)}
+.btn-primary:hover{box-shadow:0 14px 28px rgba(11,43,107,.34)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#3b2c05;box-shadow:0 10px 22px rgba(200,162,74,.3)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--navy-2);background:#f7faff}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+.spacer{flex:1}
+
+/* ============ EXAM TOP BAR ============ */
+.exambar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin-top:16px;box-shadow:0 8px 20px rgba(11,43,107,.07);position:sticky;top:8px;z-index:20
+}
+.who{font-size:13.5px;font-weight:800;color:var(--navy)}
+.who small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+.counter{
+  background:#eef3fd;border:1px solid #d6e2f7;color:var(--navy);
+  font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap
+}
+.timer{
+  display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;
+  font-weight:800;font-size:14px;color:var(--navy);
+  background:#f7faff;border:1.5px solid #dbe6f8;padding:7px 14px;border-radius:999px
+}
+.timer.low{color:var(--bad);border-color:#f3c9c2;background:var(--bad-bg);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+.progress{height:9px;background:#e6ecf7;border-radius:999px;overflow:hidden;margin-top:14px}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--navy-2),var(--gold));transition:width .3s ease}
+
+/* ============ QUESTION ============ */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.badge.m{background:#eaf2ff;color:#16407f;border-color:#cfe0fa}
+.badge.h{background:#fff4e2;color:#9a5b00;border-color:#f6ddb2}
+.badge.v{background:#fdeaea;color:#a02a1f;border-color:#f6c6c0}
+.qno{font-size:12.5px;font-weight:800;color:var(--muted)}
+.qtext{font-size:17.5px;font-weight:700;line-height:1.75;margin:0 0 20px;color:#101c33}
+
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:14px 16px;margin-bottom:11px;border-radius:13px;cursor:pointer;
+  border:1.5px solid var(--line);background:#fbfcff;
+  font-family:inherit;font-size:15px;color:var(--ink);line-height:1.6;
+  transition:.15s all;
+}
+.opt:hover{border-color:#b9cdf0;background:#f5f9ff}
+.opt .k{
+  flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:#eef3fd;color:var(--navy);font-weight:800;font-size:13px;border:1px solid #dae5f9
+}
+.opt.sel{border-color:var(--navy-2);background:#eff5ff;box-shadow:0 0 0 3px rgba(18,58,134,.08)}
+.opt.sel .k{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt .t{flex:1}
+
+.palette{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:6px}
+@media(max-width:600px){.palette{grid-template-columns:repeat(6,1fr)}}
+.palette button{
+  aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:#fff;
+  font-family:inherit;font-weight:800;font-size:12px;color:var(--muted);cursor:pointer;transition:.15s
+}
+.palette button.done{background:#e7f0ff;border-color:#b9cdf0;color:var(--navy)}
+.palette button.cur{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--navy);color:var(--navy);background:#fff}
+
+/* ============ RESULT ============ */
+.scorewrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.donut{
+  --p:0;width:168px;height:168px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:conic-gradient(var(--navy-2) calc(var(--p)*1%),#e6ecf7 0);
+  position:relative
+}
+.donut::after{content:"";position:absolute;inset:14px;background:#fff;border-radius:50%}
+.donut .val{position:relative;z-index:2;text-align:center}
+.donut .val b{display:block;font-size:34px;color:var(--navy);line-height:1}
+.donut .val span{font-size:12px;color:var(--muted);font-weight:700}
+.stats{flex:1 1 300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.stat{background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.grade{
+  margin-top:18px;padding:16px 18px;border-radius:13px;font-weight:800;font-size:15px;
+  background:var(--ok-bg);color:var(--ok);border:1px solid #c6ebda
+}
+.grade.fail{background:var(--bad-bg);color:var(--bad);border-color:#f6c9c2}
+
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f4f8ff;color:var(--navy);font-size:12.5px;font-weight:800}
+tbody tr:hover{background:#fafcff}
+
+.rev{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.rev.bad{border-left:5px solid #e0604f;background:#fffafa}
+.rev.ok{border-left:5px solid #26a17b;background:#fbfffd}
+.rev .rq{font-weight:700;font-size:14px;line-height:1.6;margin-bottom:8px}
+.rev .ln{font-size:12.5px;line-height:1.8;color:var(--muted)}
+.rev .ln b{color:var(--ink)}
+.tag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px}
+.tag.g{background:var(--ok-bg);color:var(--ok)}
+.tag.r{background:var(--bad-bg);color:var(--bad)}
+
+.note{font-size:12.5px;line-height:1.9;color:var(--muted);background:#f8faff;border:1px dashed #d5e0f2;
+  border-radius:12px;padding:12px 14px;margin-top:14px}
+.send{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700}
+.send.wait{background:#fff8e8;color:var(--warn);border:1px solid #f4e2b8}
+.send.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #c6ebda}
+.send.err{background:var(--bad-bg);color:var(--bad);border:1px solid #f6c9c2}
+
+.foot{text-align:center;font-size:11.5px;color:#8a97ad;margin-top:26px;line-height:1.9}
+[hidden]{display:none!important}
+@media print{
+  body{background:#fff}
+  .brand{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .noprint,.exambar,.palette{display:none!important}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+  .rev{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="brand">
+    <img src="data:image/png;base64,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" alt="Faculty of Tourism and Hotels — Luxor University">
+    <div class="bt">
+      <h1>Faculty of Tourism and Hotels — Luxor University</h1>
+      <p>Graded online examination &nbsp;•&nbsp; Course: Luxor and its Monuments</p>
+    </div>
+    <div class="chip" id="brandChip">60 multiple-choice questions</div>
+  </header>
+
+  <!-- ================= LOGIN ================= -->
+  <section class="card" id="screenLogin">
+    <h2>Candidate details</h2>
+    <p class="sub">Please enter your details accurately — they are sent to the course record together with your result. All fields are required.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="inName">Full name (four parts) <span>*</span></label>
+        <input id="inName" type="text" placeholder="e.g. Mohamed Ahmed Ali Hassan" autocomplete="name">
+        <div class="err" id="eName"></div>
+      </div>
+      <div class="field">
+        <label for="inLevel">Academic level <span>*</span></label>
+        <select id="inLevel">
+          <option value="">— Select level —</option>
+          <option>First year</option>
+          <option>Second year</option>
+          <option>Third year</option>
+          <option>Fourth year</option>
+          <option>Postgraduate</option>
+        </select>
+        <div class="err" id="eLevel"></div>
+      </div>
+      <div class="field">
+        <label for="inNid">National ID <span>*</span></label>
+        <input id="inNid" type="tel" inputmode="numeric" maxlength="14" placeholder="14 digits">
+        <div class="hint">14 digits, no spaces</div>
+        <div class="err" id="eNid"></div>
+      </div>
+      <div class="field">
+        <label for="inCourse">Course name <span>*</span></label>
+        <input id="inCourse" type="text" value="Luxor and its Monuments">
+        <div class="err" id="eCourse"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Examination instructions:</b> 60 multiple-choice questions (20 medium — 20 hard — 20 very hard).
+      The examination lasts <b>60 minutes</b> and is submitted automatically when the time expires. Your result is
+      displayed as soon as you submit, and you may move between questions before submitting. Answers cannot be
+      changed after submission.
+    </div>
+
+    <div class="row between" style="margin-top:20px">
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="btnClear">Clear fields</button>
+      </div>
+      <button class="btn btn-primary" id="btnStart">Start examination</button>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section id="screenExam" hidden>
+    <div class="exambar">
+      <div class="who" id="whoBox">—<small>—</small></div>
+      <div class="spacer"></div>
+      <div class="counter" id="counterBox">Question 1 of 60</div>
+      <div class="timer" id="timerBox">&#9201; <span id="timerTxt">60:00</span></div>
+      <button class="btn btn-ghost btn-sm" id="btnFinishTop">Finish &amp; submit</button>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+
+    <div class="card" id="qCard">
+      <div class="qhead">
+        <span class="qno" id="qNo">Question 1</span>
+        <span class="badge m" id="qDiff">Medium</span>
+        <div class="spacer"></div>
+        <span class="qno" id="qMarked"></span>
+      </div>
+      <p class="qtext" id="qText">—</p>
+      <div id="qOpts"></div>
+      <div class="row between" style="margin-top:18px">
+        <button class="btn btn-ghost" id="btnPrev">&#9664; Previous</button>
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="btnPalette">Question map</button>
+          <button class="btn btn-primary" id="btnNext">Next &#9654;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="paletteCard" hidden>
+      <div class="row between" style="margin-bottom:12px">
+        <b style="color:var(--navy);font-size:14px">Question map — jump to any question</b>
+        <span style="font-size:12px;color:var(--muted)">Blue = answered</span>
+      </div>
+      <div class="palette" id="palette"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="screenResult" hidden>
+    <div class="card">
+      <div class="row between" style="margin-bottom:6px">
+        <h2 style="margin:0">Your result</h2>
+        <div class="chip" id="resMeta" style="background:#eef3fd;color:var(--navy);border:1px solid #d6e2f7;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800">—</div>
+      </div>
+      <p class="sub" id="resStudent">—</p>
+
+      <div class="scorewrap">
+        <div class="donut" id="donut"><div class="val"><b id="donutPct">0%</b><span>Percentage</span></div></div>
+        <div class="stats">
+          <div class="stat"><b id="stScore">0 / 60</b><span>Score</span></div>
+          <div class="stat"><b id="stCorrect" style="color:var(--ok)">0</b><span>Correct answers</span></div>
+          <div class="stat"><b id="stWrong" style="color:var(--bad)">0</b><span>Wrong answers</span></div>
+          <div class="stat"><b id="stTime">—</b><span>Time taken</span></div>
+        </div>
+      </div>
+
+      <div class="grade" id="gradeBox">—</div>
+
+      <table>
+        <thead><tr><th>Difficulty level</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Percentage</th></tr></thead>
+        <tbody id="diffBody"></tbody>
+      </table>
+
+      <div class="send wait" id="sendBox">Sending your result to the course record…</div>
+
+      <div class="row between noprint" style="margin-top:18px">
+        <div class="row">
+          <button class="btn btn-ghost btn-sm" id="btnPrint">Print / save as PDF</button>
+          <button class="btn btn-ghost btn-sm" id="btnCopy">Copy result summary</button>
+        </div>
+        <button class="btn btn-gold" id="btnAgain">Retake examination</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Answer review</h2>
+      <p class="sub">Every question below shows your answer and the correct answer.</p>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Faculty of Tourism and Hotels — Luxor University &nbsp;|&nbsp; Online Examination System &nbsp;|&nbsp; Questions drawn from
+    <b>Luxor and its Monuments</b> — Dr. Ahmed Ebied
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   SETTINGS — edit only the values between the quotation marks
+   ===================================================================== */
+const CONFIG = {
+  /* Google Apps Script Web App URL (ends in /exec) — leave empty to run without submission */
+  SCRIPT_URL: "",
+  EXAM_MINUTES: 60,
+  PASS_PERCENT: 60
+};
+
+/* ============================ QUESTION BANK ============================ */
+const BANK = [{"q":"The modern city of Luxor lies south of Cairo at a distance of about:","o":["900 km","300 km","1,200 km","600 km"],"a":3,"d":"Medium"},{"q":"Thebes was inscribed on the UNESCO World Heritage list in:","o":["1959","1999","1979","1989"],"a":2,"d":"Medium"},{"q":"The number of New Kingdom pharaohs who added to the monuments of Thebes:","o":["32 kings","18 kings","40 kings","20 kings"],"a":0,"d":"Medium"},{"q":"The dynasties whose monuments made Thebes one of the world's foremost archaeological sites:","o":["18, 19 and 20","11, 12 and 13","25 and 26","30 and 31"],"a":0,"d":"Medium"},{"q":"The Arabic name al-Uqsur is derived from al-qusur, which generally means:","o":["temples","palaces or fortresses","tombs","gateways"],"a":1,"d":"Medium"},{"q":"The Greeks called Thebes the 'city of the hundred gates' from the time of the poet:","o":["Strabo","Diodorus Siculus","Homer","Herodotus"],"a":2,"d":"Medium"},{"q":"The official name of Thebes during most of the Graeco-Roman period:","o":["Niwt-Imen","Thebai","Diospolis Magna","Waset"],"a":2,"d":"Medium"},{"q":"Luxor Temple was primarily dedicated to:","o":["the burial of kings","the cult of Osiris","the rejuvenation of kingship and the cult of the royal ka","the cult of the god Ptah"],"a":2,"d":"Medium"},{"q":"The Theban triad to which Luxor Temple was dedicated consists of:","o":["Amun, Mut and Khonsu","Amun, Ra and Ptah","Osiris, Isis and Horus","Montu, Hathor and Anubis"],"a":0,"d":"Medium"},{"q":"The stone used to build Luxor Temple, quarried at Gebel el-Silsila in south-western Egypt:","o":["granite from Aswan","basalt","Nubian sandstone","Tura limestone"],"a":2,"d":"Medium"},{"q":"The number of original obelisks of Luxor Temple, one of which now stands in Paris:","o":["four obelisks","two obelisks","one obelisk","three obelisks"],"a":1,"d":"Medium"},{"q":"The ancient Egyptian name of Karnak, meaning 'the most select of places':","o":["Ipet-resyt","Niwt-Imen","Waset","Ipet-sut"],"a":3,"d":"Medium"},{"q":"Construction of Karnak began in the Middle Kingdom under king:","o":["Ramesses II","Thutmose III","Amenemhat III","Senusret I"],"a":3,"d":"Medium"},{"q":"The Great Hypostyle Hall in the precinct of Amun-Ra at Karnak contains:","o":["134 columns in 16 rows","32 columns in 4 rows","122 columns in 12 rows","12 columns in 2 rows"],"a":0,"d":"Medium"},{"q":"The distance between Karnak and Luxor Temple covered by Amun's procession during the Opet Festival:","o":["about 5 km","about 10 km","about 2 km","about 1 km"],"a":2,"d":"Medium"},{"q":"The architect of Hatshepsut's mortuary temple at Deir el-Bahari:","o":["Amenhotep son of Hapu","Imhotep","Puemre","Senenmut"],"a":3,"d":"Medium"},{"q":"Howard Carter discovered the tomb of Tutankhamun on:","o":["22 January 1989","28 July 1906","10 March 1905","4 November 1922"],"a":3,"d":"Medium"},{"q":"The Colossi of Memnon originally stood in front of the mortuary temple of king:","o":["Amenhotep I","Amenhotep III","Ramesses II","Thutmose III"],"a":1,"d":"Medium"},{"q":"The Abu Haggag Mosque, still in use today, stands inside:","o":["the temple of Deir el-Bahari","the temple of Medinet Habu","Karnak Temple","Luxor Temple"],"a":3,"d":"Medium"},{"q":"The Egyptian name of Hatshepsut's temple, Djeser-Djeseru, means:","o":["united with eternity","most select of places","holy of holies","mansion of millions of years"],"a":2,"d":"Medium"},{"q":"In the Bible, Thebes is called:","o":["'No' (No-Amon)","'Thebai'","'Waset'","'Per-Ramesses'"],"a":0,"d":"Hard"},{"q":"The first evidence of the Palaeolithic in Africa was found at:","o":["the Delta","Aswan","the Fayum","Thebes"],"a":3,"d":"Hard"},{"q":"The date of the discovery of the Luxor Temple cachette while work was under way on the west side of the court of Amenhotep III:","o":["4 November 1922","22 January 1989","10 March 2005","28 July 2006"],"a":1,"d":"Hard"},{"q":"The number of statues erected by Ramesses II in front of the temple pylon:","o":["eight","six — four standing and two seated","four only","two"],"a":1,"d":"Hard"},{"q":"The height and weight of the obelisk erected by Ramesses II in front of the temple (one of which is now in Paris):","o":["25 m and 254 tons","22 m and 150 tons","20 m and 200 tons","30 m and 300 tons"],"a":0,"d":"Hard"},{"q":"The architect of Ramesses II who recorded the king's works in the temple:","o":["Amenhotep","Senenmut","Puemre","Bakenkhonsu"],"a":3,"d":"Hard"},{"q":"The Battle of Kadesh (1285 BC) depicted on the two pylons of the temple was fought on the river:","o":["Nile","Jordan","Euphrates","Orontes"],"a":3,"d":"Hard"},{"q":"The number of column pairs in the Colonnade of Luxor Temple and the height of each column:","o":["seven pairs, 62 ft (19 m) high","six pairs, 12 m high","nine pairs, 22 m high","eight pairs, 15 m high"],"a":0,"d":"Hard"},{"q":"The dimensions of the court of Amenhotep III at Luxor Temple:","o":["40 × 26 m","48 × 52 m","32 × 32 m","50 × 60 m"],"a":1,"d":"Hard"},{"q":"The number of columns in the 'hall of appearances' (hypostyle hall) of Luxor Temple:","o":["32 columns in four rows of eight","28 columns","36 columns","24 columns"],"a":0,"d":"Hard"},{"q":"In the scenes of the Birth Room at Luxor Temple, who shapes the two children on the potter's wheel?","o":["Bes","Amun","Thoth","Khnum"],"a":3,"d":"Hard"},{"q":"The 'holy of holies' (sanctuary) of Luxor Temple was rebuilt in the reign of:","o":["Horemheb","Ramesses II","Amenhotep III","Alexander the Great"],"a":3,"d":"Hard"},{"q":"According to the calendar in his temple at Medinet Habu, the Opet Festival under Ramesses III lasted:","o":["30 days","11 days","15 days","24 days"],"a":3,"d":"Hard"},{"q":"The first ruler to record the Opet Festival, on the so-called 'Red Chapel' at Karnak:","o":["Hatshepsut","Twosret","Nefertiti","Tiye"],"a":0,"d":"Hard"},{"q":"The sphinxes of the processional avenue leading to Luxor Temple bear the head of king:","o":["Shabaka","Ramesses II","Thutmose III","Nectanebo I"],"a":3,"d":"Hard"},{"q":"The meaning of the name of the god Amun in the ancient Egyptian language:","o":["the lord","the strong one","the hidden one","the great one"],"a":2,"d":"Hard"},{"q":"The two animals with which the god Amun was associated:","o":["falcon and bull","ram and goose","scarab and lion","crocodile and cat"],"a":1,"d":"Hard"},{"q":"The earliest known artifact found in the area of Karnak Temple:","o":["a stela of Senusret I","Hatshepsut's Red Chapel","an eight-sided column of Dynasty 11 mentioning Amun-Ra","a colossal statue of Ramesses II"],"a":2,"d":"Hard"},{"q":"The epithet by which the mortuary temple of Ramesses II (the Ramesseum) was known:","o":["'Mansion of Millions of Years'","'Holy of Holies'","'United with Eternity'","'United with Thebes'"],"a":3,"d":"Hard"},{"q":"The daily quantity of offerings in the temple of Ramesses III at Medinet Habu:","o":["2,222 loaves and 3,400 jars","3,400 loaves and 120 beer jars","1,500 loaves and 154 jars","2,222 loaves and 154 jars of beer"],"a":3,"d":"Hard"},{"q":"The number of families that the granaries of the Ramesseum could feed with grain:","o":["3,400 families","1,200 families","1,000 families","2,222 families"],"a":0,"d":"Very Hard"},{"q":"The first recorded human-headed canopic jar was found in the tomb of:","o":["Senenmut","Rekhmire","Nakht","Meketre"],"a":3,"d":"Very Hard"},{"q":"Besides Senenmut, which official is recorded as an architect of Hatshepsut's temple, his name written in hieratic on temple blocks now kept in the Metropolitan Museum?","o":["Amenhotep","Ineni","Bakenkhonsu","Puemre"],"a":3,"d":"Very Hard"},{"q":"The width of the causeway leading to Hatshepsut's temple and the number of sandstone sphinxes that lined it:","o":["200 ft and 200 statues","121 ft and about 200 statues","121 ft and 300 statues","100 ft and 150 statues"],"a":1,"d":"Very Hard"},{"q":"The length of each of the two obelisks that Hatshepsut transported from Aswan to Thebes:","o":["25 m","22.5 m","28.25 m","30 m"],"a":2,"d":"Very Hard"},{"q":"How were Hatshepsut's two obelisks towed on the Nile?","o":["in a single row of 5 boats","by six boats with 27 men","by nine boats with 20 men","in three rows of boats, each row 9 boats with 32 oarsmen"],"a":3,"d":"Very Hard"},{"q":"In the Punt expedition scenes at Deir el-Bahari, the leader of the Egyptian mission who confronts the ruler of Punt is:","o":["Nakht","Pa-rahu","Senenmut","Pa-nehsi"],"a":3,"d":"Very Hard"},{"q":"The number of cult niches in the sanctuary of Hatshepsut's temple at Deir el-Bahari:","o":["22 niches","16 niches","12 niches","18 niches — nine on each side"],"a":3,"d":"Very Hard"},{"q":"The number of Hathor-headed columns in the Hathor chapel at Deir el-Bahari:","o":["16 columns","12 columns","8 columns","22 columns"],"a":1,"d":"Very Hard"},{"q":"The temple of Mentuhotep II, 'Akh-sut-neb-hepet-Ra', had its limestone front part dedicated to:","o":["Osiris","Montu-Ra","Amun-Ra","Hathor"],"a":1,"d":"Very Hard"},{"q":"The year in which the temple of Thutmose III at Deir el-Bahari was discovered:","o":["1961","1860","1905","1891"],"a":0,"d":"Very Hard"},{"q":"After the temple of Thutmose III at Deir el-Bahari fell into neglect it was used as:","o":["a tomb and then a quarry","a church and then a mosque","a quarry and then a cemetery for the neighbouring Coptic monastery","a temple and then a Roman fortress"],"a":2,"d":"Very Hard"},{"q":"The number of years it took to build Hatshepsut's temple:","o":["10 years","25 years","20 years","15 years"],"a":3,"d":"Very Hard"},{"q":"Tomb KV5 in the Valley of the Kings is distinguished as:","o":["the tomb of the sons of Ramesses II and the largest in the Valley, with 120 known chambers","the tomb of Horemheb","the tomb of Sety I","the tomb of Tutankhamun and the smallest in the Valley"],"a":0,"d":"Very Hard"},{"q":"The tomb of Sety I, KV17, is known as:","o":["'Belzoni's Tomb'","'Bruce's Tomb'","'Tomb of Memnon'","'Tomb of the Fugitive'"],"a":0,"d":"Very Hard"},{"q":"The number of nested coffins that were in the burial chamber of Merenptah before the tomb was extended by 160 m:","o":["two coffins","three coffins","five coffins","four coffins"],"a":3,"d":"Very Hard"},{"q":"Tomb KV9, belonging to Ramesses V and VI, is known as:","o":["'Tomb of the Greatest of the Sons'","'Tomb of the Fugitive'","'Tomb of Memnon'","'Bruce's Tomb'"],"a":2,"d":"Very Hard"},{"q":"The king who usurped the tomb of queen Twosret, giving it two burial chambers and a length of more than 150 m:","o":["Ramesses IV","Ramesses III","Siptah","Setnakht"],"a":3,"d":"Very Hard"},{"q":"The CT-scan report on the mummy of Tutankhamun, published in March 2005, established that he:","o":["has not yet been examined","died of plague","was not killed by a blow to the head; a leg fracture leading to infection is more likely","was killed by a blow to the skull"],"a":2,"d":"Very Hard"},{"q":"The three officials entrusted with the government of the country in the reign of Tutankhamun:","o":["Ay, Senenmut and Twosret","Senenmut, Nakht and Ramesses","Amenhotep, Thutmose and Ptah","Ay (regent), Maya (treasury) and Horemheb (army)"],"a":3,"d":"Very Hard"}];
+
+let QUESTIONS = BANK;
+
+/* Fisher-Yates shuffle */
+function shuffle(a){
+  const r = a.slice();
+  for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; }
+  return r;
+}
+/* New random question order and option order for every candidate */
+function buildExam(){
+  return shuffle(BANK.map((q,i)=>({q,i}))).map(({q,i})=>{
+    const map = shuffle(q.o.map((_,k)=>k));          // map[newPos] = original option index
+    return { id:i+1, q:q.q, d:q.d, o:map.map(k=>q.o[k]), a:map.indexOf(q.a), map };
+  });
+}
+
+/* ============================ HELPERS ============================ */
+const $ = (id) => document.getElementById(id);
+const DIFF_CLASS = { "Medium":"m", "Hard":"h", "Very Hard":"v" };
+const LETTERS = ["A","B","C","D"];
+const LEVELS = ["Medium","Hard","Very Hard"];
+
+function showScreen(which){
+  $("screenLogin").hidden  = which !== "login";
+  $("screenExam").hidden   = which !== "exam";
+  $("screenResult").hidden = which !== "result";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const state = {
+  student:null,
+  answers:new Array(QUESTIONS.length).fill(null),
+  idx:0,
+  startTs:0,
+  endTs:0,
+  duration:0,
+  submitted:false,
+  result:null,
+  autoSubmitted:false
+};
+let timerId = null;
+
+/* ============================ LOGIN SCREEN ============================ */
+function validateLogin(){
+  let ok = true;
+  const name = $("inName").value.trim().replace(/\s+/g," ");
+  const level = $("inLevel").value;
+  const nid = $("inNid").value.replace(/\D/g,"");
+  const course = $("inCourse").value.trim();
+
+  $("eName").textContent = ""; $("eLevel").textContent = ""; $("eNid").textContent = ""; $("eCourse").textContent = "";
+
+  if(name.length < 6 || name.split(" ").length < 2){
+    $("eName").textContent = "Enter your full name (at least 6 characters and two words)."; ok = false;
+  }
+  if(!level){ $("eLevel").textContent = "Select your academic level."; ok = false; }
+  if(!/^\d{14}$/.test(nid)){
+    $("eNid").textContent = "The national ID must be exactly 14 digits."; ok = false;
+  } else if(!/^[23]/.test(nid)){
+    $("eNid").textContent = "An Egyptian national ID starts with 2 or 3."; ok = false;
+  }
+  if(course.length < 3){ $("eCourse").textContent = "Enter the course name."; ok = false; }
+
+  if(!ok) return null;
+  return { name, level, nid, course };
+}
+
+$("inNid").addEventListener("input", (e)=>{
+  e.target.value = e.target.value.replace(/\D/g,"").slice(0,14);
+});
+
+$("btnClear").addEventListener("click", ()=>{
+  $("inName").value = ""; $("inLevel").value = ""; $("inNid").value = "";
+  ["eName","eLevel","eNid","eCourse"].forEach(i=>$(i).textContent="");
+});
+
+const DONE_KEY = "luxor_exam_done_";
+async function alreadySubmitted(nid){
+  try{ if(localStorage.getItem(DONE_KEY+nid)) return true; }catch(e){}
+  if(!CONFIG.SCRIPT_URL) return false;
+  try{
+    const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 8000);
+    const res = await fetch(CONFIG.SCRIPT_URL + "?check=" + encodeURIComponent(nid), {signal:ctl.signal});
+    const j = await res.json();
+    return j && j.exists === true;
+  }catch(e){ return false; }   // if the check cannot run, allow the attempt (the server still rejects duplicates)
+}
+
+$("btnStart").addEventListener("click", async ()=>{
+  const s = validateLogin();
+  if(!s) return;
+  const btn = $("btnStart"); const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Checking…";
+  const dup = await alreadySubmitted(s.nid);
+  btn.disabled = false; btn.textContent = label;
+  if(dup){
+    $("eNid").textContent = "A result for this National ID has already been submitted. Only one attempt is allowed.";
+    return;
+  }
+  QUESTIONS = buildExam();
+  state.student = s;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.idx = 0;
+  state.submitted = false;
+  state.result = null;
+  state.autoSubmitted = false;
+  state.startTs = Date.now();
+  state.endTs = 0;
+
+  $("whoBox").innerHTML = s.name + "<small>" + s.level + " &nbsp;•&nbsp; " + s.course + "</small>";
+  $("brandChip").textContent = "Candidate: " + s.name.split(" ")[0];
+  buildPalette();
+  renderQuestion();
+  showScreen("exam");
+  startTimer();
+});
+
+/* ============================ TIMER ============================ */
+function startTimer(){
+  clearInterval(timerId);
+  const total = CONFIG.EXAM_MINUTES * 60;
+  const tick = ()=>{
+    const left = total - Math.floor((Date.now() - state.startTs)/1000);
+    const t = Math.max(0,left);
+    const m = String(Math.floor(t/60)).padStart(2,"0");
+    const s = String(t%60).padStart(2,"0");
+    $("timerTxt").textContent = m + ":" + s;
+    $("timerBox").classList.toggle("low", t <= 300);
+    if(left <= 0){ clearInterval(timerId); state.autoSubmitted = true; submitExam(true); }
+  };
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+function stopTimer(){ clearInterval(timerId); }
+
+/* ============================ RENDER QUESTION ============================ */
+function renderQuestion(){
+  const i = state.idx, q = QUESTIONS[i];
+  $("qNo").textContent = "Question " + (i+1);
+  const b = $("qDiff");
+  b.textContent = q.d; b.className = "badge " + (DIFF_CLASS[q.d] || "m");
+  $("qText").textContent = q.q;
+
+  const box = $("qOpts");
+  box.innerHTML = "";
+  q.o.forEach((txt, k)=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (state.answers[i] === k ? " sel" : "");
+    btn.innerHTML = '<span class="k">' + LETTERS[k] + '</span><span class="t"></span>';
+    btn.querySelector(".t").textContent = txt;
+    btn.addEventListener("click", ()=>{ select(i,k); });
+    box.appendChild(btn);
+  });
+
+  $("btnPrev").disabled = i === 0;
+  $("btnNext").textContent = (i === QUESTIONS.length-1) ? "Review and finish \u25B6" : "Next \u25B6";
+  const answered = state.answers.filter(v=>v!==null).length;
+  $("qMarked").textContent = "Answered: " + answered + " / " + QUESTIONS.length;
+
+  const pct = Math.round(answered / QUESTIONS.length * 100);
+  $("progressBar").style.width = pct + "%";
+  $("counterBox").textContent = "Question " + (i+1) + " of " + QUESTIONS.length;
+  updatePalette();
+}
+
+function select(i,k){
+  state.answers[i] = k;
+  renderQuestion();
+}
+
+$("btnPrev").addEventListener("click", ()=>{
+  if(state.idx > 0){ state.idx--; renderQuestion(); $("qCard").scrollIntoView({behavior:"smooth",block:"start"}); }
+});
+$("btnNext").addEventListener("click", ()=>{
+  if(state.idx < QUESTIONS.length-1){
+    state.idx++; renderQuestion(); $("qCard").scrollIntoView({behavior:"smooth",block:"start"});
+  } else {
+    confirmFinish();
+  }
+});
+$("btnPalette").addEventListener("click", ()=>{
+  const c = $("paletteCard"); c.hidden = !c.hidden;
+});
+
+/* question map */
+function buildPalette(){
+  const p = $("palette"); p.innerHTML = "";
+  QUESTIONS.forEach((q,i)=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = i+1;
+    b.dataset.i = i;
+    b.addEventListener("click", ()=>{
+      state.idx = i; renderQuestion();
+      $("qCard").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    p.appendChild(b);
+  });
+}
+function updatePalette(){
+  [...$("palette").children].forEach((b,i)=>{
+    b.classList.toggle("done", state.answers[i] !== null);
+    b.classList.toggle("cur", i === state.idx);
+  });
+}
+
+/* ============================ SUBMISSION ============================ */
+function confirmFinish(){
+  const answered = state.answers.filter(v=>v!==null).length;
+  const missing = QUESTIONS.length - answered;
+  const msg = missing === 0
+    ? "You have answered all 60 questions. Submit the examination now?"
+    : "You have left " + missing + " question(s) unanswered. Submit the examination now?";
+  if(window.confirm(msg)) submitExam(false);
+}
+$("btnFinishTop").addEventListener("click", confirmFinish);
+
+function submitExam(auto){
+  if(state.submitted) return;
+  state.submitted = true;
+  stopTimer();
+  state.endTs = Date.now();
+  state.duration = Math.round((state.endTs - state.startTs)/1000);
+  state.result = computeResult();
+  renderResult();
+  showScreen("result");
+  sendToSheet(state.result);
+}
+
+function computeResult(){
+  const per = {};
+  let correct = 0;
+  const detail = QUESTIONS.map((q,i)=>{
+    const chosen = state.answers[i];
+    const ok = chosen === q.a;
+    if(ok) correct++;
+    per[q.d] = per[q.d] || { total:0, correct:0 };
+    per[q.d].total++;
+    if(ok) per[q.d].correct++;
+    return { n:i+1, id:q.id, diff:q.d, chosen, correctIdx:q.a, ok, origChosen: chosen===null?null:q.map[chosen] };
+  });
+  const total = QUESTIONS.length;
+  const percent = Math.round(correct / total * 1000)/10;
+  let grade, cls;
+  if(percent >= 90){ grade = "Excellent"; cls=""; }
+  else if(percent >= 80){ grade = "Very good"; cls=""; }
+  else if(percent >= 70){ grade = "Good"; cls=""; }
+  else if(percent >= CONFIG.PASS_PERCENT){ grade = "Pass"; cls=""; }
+  else { grade = "Fail — retake required"; cls="fail"; }
+
+  return {
+    student: state.student,
+    total, correct, wrong: total-correct,
+    skipped: state.answers.filter(v=>v===null).length,
+    percent, grade, gradeClass: cls,
+    pass: percent >= CONFIG.PASS_PERCENT,
+    duration: state.duration,
+    per, detail,
+    auto: state.autoSubmitted,
+    submittedAt: new Date().toISOString()
+  };
+}
+
+function fmtDur(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return m + " min " + String(s).padStart(2,"0") + " sec";
+}
+
+function renderResult(){
+  const r = state.result;
+  $("resStudent").textContent = r.student.name + " — " + r.student.level + " — National ID: " + r.student.nid + " — " + r.student.course;
+  $("resMeta").textContent = new Date().toLocaleString("en-GB");
+
+  $("donut").style.setProperty("--p", r.percent);
+  $("donutPct").textContent = r.percent + "%";
+  $("stScore").textContent = r.correct + " / " + r.total;
+  $("stCorrect").textContent = r.correct;
+  $("stWrong").textContent = r.wrong;
+  $("stTime").textContent = fmtDur(r.duration);
+
+  const g = $("gradeBox");
+  g.className = "grade" + (r.gradeClass ? " fail" : "");
+  g.innerHTML = (r.pass ? "\u2714 " : "\u2716 ") + "Grade: <b>" + r.grade + "</b> &nbsp;•&nbsp; Percentage " + r.percent + "%" +
+    (r.auto ? " &nbsp;•&nbsp; <span style='color:var(--warn)'>Submitted automatically when time expired</span>" : "");
+
+  const tb = $("diffBody"); tb.innerHTML = "";
+  LEVELS.forEach(d=>{
+    const o = r.per[d] || {total:0,correct:0};
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + d + "</td><td>" + o.total + "</td><td style='color:var(--ok);font-weight:800'>" +
+      o.correct + "</td><td style='color:var(--bad);font-weight:800'>" + (o.total-o.correct) +
+      "</td><td>" + (o.total ? Math.round(o.correct/o.total*100) : 0) + "%</td>";
+    tb.appendChild(tr);
+  });
+
+  const rl = $("reviewList"); rl.innerHTML = "";
+  QUESTIONS.forEach((q,i)=>{
+    const d = r.detail[i];
+    const div = document.createElement("div");
+    div.className = "rev " + (d.ok ? "ok" : "bad");
+    const your = d.chosen === null
+      ? "<span style='color:var(--warn);font-weight:800'>Not answered</span>"
+      : LETTERS[d.chosen] + ") " + q.o[d.chosen];
+    let html = '<div class="rq">' + (i+1) + ". " + esc(q.q) +
+      '<span class="tag ' + (d.ok?"g":"r") + '">' + (d.ok?"Correct":"Incorrect") + '</span></div>' +
+      '<div class="ln">Your answer: <b>' + esc(your) + '</b></div>';
+    if(!d.ok){
+      html += '<div class="ln">Correct answer: <b style="color:var(--ok)">' +
+        LETTERS[q.a] + ") " + esc(q.o[q.a]) + '</b></div>';
+    }
+    div.innerHTML = html;
+    rl.appendChild(div);
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+$("btnAgain").addEventListener("click", ()=>{
+  const keep = state.student;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.idx = 0; state.submitted = false; state.result = null;
+  state.startTs = Date.now(); state.endTs = 0; state.autoSubmitted = false;
+  state.student = keep;
+  buildPalette(); renderQuestion(); showScreen("exam"); startTimer(); window.scrollTo({top:0});
+});
+
+$("btnPrint").addEventListener("click", ()=>window.print());
+
+$("btnCopy").addEventListener("click", ()=>{
+  const r = state.result;
+  const txt = "Exam result: " + r.student.name + " | " + r.student.level + " | " + r.student.course +
+    "\nScore: " + r.correct + "/" + r.total + " (" + r.percent + "%) — Grade: " + r.grade +
+    "\nTime taken: " + fmtDur(r.duration);
+  navigator.clipboard.writeText(txt).then(
+    ()=>{ const b=$("btnCopy"); b.textContent="Copied \u2714"; setTimeout(()=>b.textContent="Copy result summary",1600); },
+    ()=>{ alert("Please copy manually:\n"+txt); }
+  );
+});
+
+/* ============================ SEND TO GOOGLE SHEETS ============================ */
+function sendToSheet(r){
+  const box = $("sendBox");
+  const payload = {
+    name: r.student.name,
+    level: r.student.level,
+    nationalId: r.student.nid,
+    course: r.student.course,
+    score: r.correct,
+    total: r.total,
+    percent: r.percent,
+    grade: r.grade,
+    passed: r.pass,
+    durationSec: r.duration,
+    submittedAt: r.submittedAt,
+    mediumCorrect: (r.per["Medium"]||{}).correct||0,
+    hardCorrect: (r.per["Hard"]||{}).correct||0,
+    vhardCorrect: (r.per["Very Hard"]||{}).correct||0,
+    answers: r.detail.slice().sort((a,b)=>a.id-b.id).map(d=>d.id+":"+(d.origChosen===null ? "-" : LETTERS[d.origChosen])).join(",")
+  };
+  saveLocal(payload);
+
+  if(!CONFIG.SCRIPT_URL){
+    box.className = "send wait";
+    box.textContent = "The submission URL (SCRIPT_URL) has not been set — your result is saved on this device only. See the deployment guide to add the link.";
+    return;
+  }
+  box.className = "send wait";
+  box.textContent = "Sending your result to the course record…";
+
+  const body = JSON.stringify(payload);
+  const markDone = ()=>{ try{ localStorage.setItem(DONE_KEY+r.student.nid, "1"); }catch(e){} };
+  fetch(CONFIG.SCRIPT_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body })
+  .then(res=>res.json()).then(j=>{
+    if(j && j.ok){
+      markDone();
+      box.className = "send ok";
+      box.textContent = "\u2714 Your result has been received and recorded.";
+    } else if(j && j.error === "duplicate"){
+      box.className = "send err";
+      box.textContent = "A result for this National ID was already recorded. This attempt was not counted.";
+    } else {
+      box.className = "send err";
+      box.textContent = "The server rejected the submission (" + ((j&&j.error)||"unknown") + "). Show this screen to your instructor.";
+    }
+  }).catch(()=>{
+    /* response unreadable (network/CORS): resend blindly so the result is not lost, but do not claim success */
+    fetch(CONFIG.SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body })
+      .then(()=>{ markDone(); box.className="send wait";
+        box.textContent = "Your result was sent but could not be confirmed. Take a screenshot of this page and show it to your instructor."; })
+      .catch(()=>{ box.className="send err";
+        box.textContent = "The result could not be sent online. Take a screenshot of this page and show it to your instructor."; });
+  });
+}
+
+function saveLocal(p){
+  try{
+    const key = "luxor_exam_results";
+    const arr = JSON.parse(localStorage.getItem(key) || "[]");
+    arr.push(p);
+    localStorage.setItem(key, JSON.stringify(arr));
+  }catch(e){}
+}
+
+/* keyboard shortcuts */
+document.addEventListener("keydown", (e)=>{
+  if($("screenExam").hidden) return;
+  if(["1","2","3","4"].includes(e.key)){
+    const k = Number(e.key)-1;
+    if(k < QUESTIONS[state.idx].o.length) select(state.idx,k);
+  }
+  if(e.key === "ArrowRight" && state.idx < QUESTIONS.length-1){ state.idx++; renderQuestion(); }
+  if(e.key === "ArrowLeft" && state.idx > 0){ state.idx--; renderQuestion(); }
+});
+
+/* warn before leaving during the examination */
+window.addEventListener("beforeunload", (e)=>{
+  if(!$("screenExam").hidden && !state.submitted){
+    e.preventDefault(); e.returnValue = "";
+  }
+});
+</script>
+</body>
+</html>
